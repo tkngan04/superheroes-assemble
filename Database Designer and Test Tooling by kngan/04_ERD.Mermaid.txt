@@ -1,0 +1,47 @@
+erDiagram
+    MOVIE ||--o{ SHOWTIME : schedules
+    CINEMA_ROOM ||--o{ SHOWTIME : hosts
+    CINEMA_ROOM ||--o{ SEAT : contains
+    SHOWTIME ||--o{ SHOWTIME_SEAT : has
+    SEAT ||--o{ SHOWTIME_SEAT : assigned_to
+    BOOKING ||--o{ SHOWTIME_SEAT : reserves
+
+    MOVIE {
+        int MovieId PK
+        nvarchar Title
+        int DurationMinutes
+        nvarchar Genre
+        nvarchar Description
+    }
+    CINEMA_ROOM {
+        int RoomId PK
+        nvarchar RoomName UK
+    }
+    SEAT {
+        int SeatId PK
+        int RoomId FK
+        char SeatRow
+        int SeatNumber
+        nvarchar SeatType
+    }
+    SHOWTIME {
+        int ShowtimeId PK
+        int MovieId FK
+        int RoomId FK
+        datetime2 StartTime
+    }
+    BOOKING {
+        int BookingId PK
+        nvarchar CustomerName
+        datetime2 BookingTime
+        nvarchar Status
+    }
+    SHOWTIME_SEAT {
+        int ShowtimeSeatId PK
+        int ShowtimeId FK
+        int SeatId FK
+        nvarchar Status
+        datetime2 HoldUntil
+        int BookingId FK
+        rowversion Version
+    }
