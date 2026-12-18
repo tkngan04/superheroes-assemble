@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cinema Ticket Booking System - movie, showtime and seat booking interface">
+  <title>CineBook | Cinema Ticket Booking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#home" aria-label="CineBook home"><span class="brand-mark">C</span> Cine<span>Book</span></a>
+    <nav><button class="nav-link active" data-view="home">Movies</button><button class="nav-link" data-view="history">My bookings</button></nav>
+    <div class="user-chip">Guest booking</div>
+  </header>
+  <main class="container">
+    <section class="hero" id="hero"><div><p class="eyebrow">YOUR NEXT MOVIE NIGHT</p><h1>Find your seat.<br><em>Enjoy the show.</em></h1><p class="hero-copy">Explore movies, choose a showtime and book your seats in a few simple steps.</p><a class="primary-btn" href="#movie-list">Explore movies <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="ticket ticket-back"></div><div class="ticket ticket-front"><span>ADMIT ONE</span><strong>CINEMA<br>TONIGHT</strong><small>✦ &nbsp; YOUR STORY STARTS HERE</small></div></div></section>
+    <section id="home-view">
+      <div class="section-heading" id="movie-list"><div><p class="eyebrow">NOW SHOWING</p><h2>Choose a movie</h2></div><button class="ghost-btn" id="refresh-movies">Refresh ↻</button></div>
+      <div id="movie-grid" class="movie-grid"><div class="loading">Loading movies…</div></div>
+    </section>
+    <section id="detail-view" class="hidden">
+      <button class="back-btn" id="back-home">← All movies</button><div id="movie-detail"></div>
+      <div class="section-heading"><div><p class="eyebrow">SELECT A SESSION</p><h2>Available showtimes</h2></div></div><div id="showtime-list" class="showtime-list"></div>
+    </section>
+    <section id="seats-view" class="hidden">
+      <button class="back-btn" id="back-detail">← Back to showtimes</button><div id="selected-session" class="selected-session"></div>
+      <div class="booking-layout"><div class="seat-panel"><div class="screen"><span>SCREEN</span></div><div class="seat-legend"><span><i class="seat-dot available"></i> Available</span><span><i class="seat-dot selected"></i> Selected</span><span><i class="seat-dot held"></i> Held</span><span><i class="seat-dot booked"></i> Booked</span></div><div id="seat-map" class="seat-map"></div><p class="seat-note">Select up to 8 available seats.</p></div>
+        <aside class="summary-panel"><p class="eyebrow">YOUR SELECTION</p><h3>Booking summary</h3><div id="seat-summary" class="summary-content">Choose seats to continue.</div><label for="customer-name">Your name</label><input id="customer-name" type="text" maxlength="100" placeholder="Enter your name"><label for="payment-method">Payment method</label><select id="payment-method"><option value="SIMULATED">Simulated payment</option><option value="CARD">Card</option><option value="CASH">Cash</option></select><div id="hold-timer" class="hold-timer hidden"></div><button id="book-button" class="primary-btn full" disabled>Continue to booking →</button><button id="release-button" class="text-btn hidden">Cancel seat hold</button><p class="fine-print">Your seats are not reserved until the hold request succeeds.</p></aside></div>
+    </section>
+    <section id="confirmation-view" class="hidden"><div id="confirmation-card" class="confirmation-card"></div></section>
+    <section id="history-view" class="hidden"><div class="section-heading"><div><p class="eyebrow">YOUR TICKETS</p><h2>Booking history</h2><p class="muted">Enter the same name used when booking.</p></div></div><form id="history-form" class="history-form"><input id="history-name" placeholder="Customer name" required><button class="primary-btn" type="submit">Find bookings</button></form><div id="history-results"></div></section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <footer><span>© 2026 CineBook · Cinema Ticket Booking System</span><span>TV5 · Frontend</span></footer>
+  <script src="js/app.js" defer></script>
+</body></html>
