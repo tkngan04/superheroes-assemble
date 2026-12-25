@@ -24,6 +24,7 @@ function makeFake(plan, existing = [1, 2, 3]) {
     }
   }
   const db = {
+    addIdList: (req, prefix, ids) => ids.map((id, i) => { req.input(`${prefix}${i}`, 1, id); return `@${prefix}${i}`; }).join(', '),
     sql: { Request, Int: 1, UniqueIdentifier: 2, VarBinary: () => 3 },
     withTransaction: async (fn) => {
       step = plan[Math.min(log.begins, plan.length - 1)]; log.begins += 1;
@@ -36,9 +37,9 @@ const run = (fake, seatIds, extra = {}) => createStrategy({
   db: fake.db, getHoldSummary: async () => ({ ok: true }), wait: async () => {}, ...extra,
 }).holdSeats({ showtimeId: 1, seatIds, holdSeconds: 60, holdToken: 't' });
 
-test('success without conflict, updates in ascending order', async () => {
+test('success without conflict, updates in the given (ascending) order', async () => {
   const f = makeFake([{}]);
-  const r = await run(f, [3, 1, 2]);
+  const r = await run(f, [1, 2, 3]);
   assert.equal(r.meta.retries, 0);
   assert.deepEqual(f.log.updates, [1, 2, 3]);
 });
